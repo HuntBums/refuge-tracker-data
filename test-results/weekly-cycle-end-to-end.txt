@@ -1,0 +1,16 @@
+== 1. Site holds last week's data (records: 5488)
+{"dataset": "updated", "status": "saved"}
+   page summary: hunt results, November 11 to 15, 2026
+== 2. Site watchdog, a day after CDFW posts the new report:
+   - The scheduled CDFW check has not reported in since 2026-11-27T13:17:00Z. The GitHub job may be paused or failing.
+   - The newest hunt date stored is 2026-11-15, more than 12 days ago.
+   - CDFW lists reports the tracker has not ingested for over a day: Waterfowl Hunt Results -  November 18-22, 2026 (DocumentID 249359).
+== 3. Scheduled job: live CDFW check, ingest, validate
+   updated | new: ['Waterfowl Hunt Results - November 18-22, 2026'] | rows added 97 | failed []
+== 4. Publish to the site
+{"dataset": "updated", "status": "saved"}
+== 5. Result
+   page summary: hunt results, November 18 to 22, 2026
+   endpoint latest 2026-11-22 | records 5585 | last check updated
+   records identical to the verified dataset
+   watchdog now: no issues

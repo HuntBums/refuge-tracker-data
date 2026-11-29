@@ -1,0 +1,28 @@
+  unmatched 247758 Honey Lake-Dakin [9, 44, 4]
+  unmatched 247758 Honey Lake-Fleming [12, 55, 20]
+247758 pdf [90, 420, 112] dataset [90, 420, 112] OK | area-week mismatches 2 | lines where ducks+geese != total 0
+  unmatched 247760 Honey Lake-Dakin [22, 70, 0]
+  unmatched 247760 Honey Lake-Fleming [7, 27, 6]
+247760 pdf [147, 594, 73] dataset [147, 594, 73] OK | area-week mismatches 2 | lines where ducks+geese != total 0
+  unmatched 247805 Honey Lake-Dakin [18, 54, 5]
+  unmatched 247805 Honey Lake-Fleming [13, 18, 4]
+247805 pdf [121, 345, 31] dataset [121, 345, 31] OK | area-week mismatches 2 | lines where ducks+geese != total 0
+  unmatched 247861 Gadwall (N Grasslands) [61, 210, 0]
+  unmatched 247861 Honey Lake-Dakin [16, 57, 0]
+  unmatched 247861 Honey Lake-Fleming [7, 9, 1]
+247861 pdf [3947, 10356, 538] dataset [3947, 10356, 538] OK | area-week mismatches 3 | lines where ducks+geese != total 0
+  unmatched 247945 Gadwall (N Grasslands) [51, 48, 1]
+  unmatched 247945 West Family Junior Unit [10, 2, 3]
+247945 pdf [3534, 5664, 270] dataset [3534, 5664, 270] OK | area-week mismatches 2 | lines where ducks+geese != total 0
+  unmatched 248028 Gadwall (N Grasslands) [25, 9, 0]
+  unmatched 248028 West Family Junior Unit [10, 2, 1]
+248028 pdf [3147, 4259, 109] dataset [3147, 4259, 109] OK | area-week mismatches 2 | lines where ducks+geese != total 0
+  unmatched 248234 Gadwall (N Grasslands) [29, 6, 0]
+  unmatched 248234 West Family Junior Unit [8, 2, 0]
+248234 pdf [4073, 4438, 113] dataset [4073, 4438, 113] OK | area-week mismatches 2 | lines where ducks+geese != total 0
+  unmatched 249359 Gadwall (N Grasslands) [26, 16, 0]
+  unmatched 249359 Honey Lake-Dakin [30, 50, 1]
+  unmatched 249359 Honey Lake-Fleming [32, 5, 2]
+  unmatched 249359 West Family Junior Unit [8, 4, 0]
+249359 pdf [4119, 6531, 120] dataset [4119, 6531, 120] OK | area-week mismatches 4 | lines where ducks+geese != total 0
+area-weeks checked 171 mismatches 19

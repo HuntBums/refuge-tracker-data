@@ -1,0 +1,60 @@
+PASS report: headline and interpretation | Hunters averaged 1.59 ducks each for Nov 18 to 22, up 46% from the week before, and 19 of 20 areas with 30+ hunters improved. On the same areas and shoot days, that is 26
+PASS report: average, weekly % change, history, best day, totals | 1.59 ducks per hunter ▲ 46% vs last week +26% vs this week in past seasons Wed best shoot day: Wed 2.08, Sat 1.48, Sun 1.16 6,531 ducks 120 geese 4,119 hunter visits
+PASS rankings sit directly under the report | ['tk-rep', 'tk-s', 'tk-s']
+PASS freshness line shows data date and source check
+PASS ranked rows show rank, name, trend line, average, hunters, change, vs usual | 1 Kern 2.70 ☆ 125 hunters · ▲ 0.80 vs last wk −17% vs usual
+PASS momentum labels present | 16
+PASS small samples tucked away until asked | 23 then 34
+PASS region chip filters rankings | ['Little Dry Creek', 'Colusa', 'Delevan', 'Llano Seco', 'Sacramento', 'Sutter', 'Gray Lodge', 'Howard Slough', 'Yolo']
+PASS region choice remembered after reload
+PASS sort by improving first | 1 Little Dry Creek 2.63 ☆ 196 hunters · ▲ 0.82 vs last wk ▲ +34% vs usual → Steady 3 wk
+PASS shoot-day filter changes the ranking | 1 Sacramento 3.40 ☆ 91 hunters · ▲ 1.95 vs last wk ▲ +238% v
+PASS strap shows #1 and #2 appearances | SPECIES  WHAT'S ON THE STRAP?  For each shoot day, CDFW names the #1 and #2 bird at each area. It does not count birds by species, so this shows how often each bird was n
+PASS no "mostly <bird>" labels anywhere
+PASS strap is ducks only on Ducks
+PASS strap switches to geese on Geese | ['Snow goose#1 on 1 · #2 on 0 of 86 area-days', 'White-fronted goose#1 on 0 · #2 on 1 of 86 area-days', "Ross's goose#1 on 0 · #2 on 1 of 86 area-days"]
+PASS metric switch relabels the report
+PASS All birds shows ducks and geese
+PASS species detail: refuges, weekly trend, same week each season | Where mallard was named this week  Area	Named #1	Named #2	Shoot days China Island	3	0	3 Freitas North	3	0	3 Salt Slough	
+PASS regional differences shown
+PASS regional tile switches region
+PASS profile: trend explanation, days, birds, recent weeks, seasons, weekdays | Gray Lodge averaged 1.79 ducks per hunter for Nov 18 to 22, from 296 hunter visits (530 ducks, 1 goose). On the same shoot days in 2 other seasons, it averaged 
+PASS returning hunter summary at the top | Your refuges New results since your last visit Details  Gray Lodge ▲ 0.73 1.79 Delevan ▲ 0.46 2.27
+PASS new-results badge since last visit
+PASS badge clears on the next visit
+PASS My Refuges: combined summary, per-area week before, usual and trend | SAVED ON THIS DEVICE  MY REFUGES  2.05 ducks per hunter across your 2 areas for Nov 18 to 22, from 648 hunter visits. The week before: 1.51. Usual for this week
+PASS weekly report copies | My refuges, Nov 18 to 22, 2026 / Gray Lodge: 1.79 ducks per hunter, 296 hunter visits, up 0.73 from last week / Delevan:
+PASS compare: three default areas, synced blocks, trend row | SIDE BY SIDE  COMPARE  Up to four areas for Nov 18 to 22. Every bar in a block uses the same scale. 
+PASS compare: fourth area added, limit reached
+PASS compare: remove an area
+PASS explore table sorts and stays open
+PASS history: chart, like-for-like season to date, coverage notes
+PASS history: status legend separates the cases | 0 to 4+
+Under 30 hunters
+0 hunters listed
+Not posted
+Zone closed
+PASS season switch relabels the week | Nov 16 to 20, 2022
+PASS source anomaly shown and left out of averages | Nov 9 to 13, 2022
+PASS zone-closed areas named for opening week | Oct 3 to 4, 2026
+PASS zero hunters listed is not shown as zero harvest | ['–\nFreitas South\n–\n☆\nCDFW listed 0 hunters']
+PASS heat cell opens that area and week
+PASS plan ahead: deadlines, fee, results timing, links | RESERVATIONS AND PAST RESULTS  PLAN AHEAD  Pick a coming week. You get the reservation deadlines and what happened that 
+PASS plan ahead: past results, shoot days, species for that week
+PASS plan ahead: choosing a week changes the deadlines | 6
+PASS plan ahead: area expands to season-by-season results
+PASS plan ahead: nothing past the zone season end
+PASS tabs move with arrow keys
+PASS deep link to a view
+PASS #plan-ahead opens Plan Ahead
+PASS no script errors
+PASS no sideways scrolling | 412 vs 412
+PASS endpoint error keeps the built-in results
+PASS newer endpoint data replaces the snapshot
+PASS failed check shows a warning, keeps data
+PASS old data in season shows a stale warning
+PASS malformed endpoint response is ignored
+PASS no plugin: public data file supplies newer data
+PASS truncated newer data is refused
+PASS readable without JavaScript
+android: 55 of 55 passed

@@ -1,0 +1,26 @@
+{
+ "last_source_check": "2026-11-29T00:25:44Z",
+ "last_check_result": "no_change",
+ "last_successful_check": "2026-11-29T00:25:44Z",
+ "consecutive_failures": 0,
+ "last_error": null,
+ "last_data_update": "2026-11-28T16:06:13Z",
+ "latest_hunt_date": "2026-11-22",
+ "records": 5585,
+ "stale": false,
+ "failed": [],
+ "source_docs": [
+  "216716",
+  "226004",
+  "238082",
+  "247256",
+  "247758",
+  "247760",
+  "247805",
+  "247861",
+  "247945",
+  "248028",
+  "248234",
+  "249359"
+ ]
+}

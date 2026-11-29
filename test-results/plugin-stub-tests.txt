@@ -1,0 +1,13 @@
+PASS real dataset validates
+PASS first store reports updated
+PASS same dataset again reports unchanged
+PASS stored file reads back with the same record count
+PASS dataset without rows is refused
+PASS wrong schema is refused
+PASS non-numeric cell is refused
+PASS dataset that shrank by more than 10 percent is refused
+PASS refused uploads leave the stored data intact
+PASS forced upload of the small set is accepted
+PASS previous copy kept as last known good
+PASS one alert email for a repeated failure
+PASS a new failure after recovery alerts again

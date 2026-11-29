@@ -1,0 +1,182 @@
+{
+ "source_url": "https://wildlife.ca.gov/Hunting/Waterfowl",
+ "user_agent": "HuntBumsRefugeTracker/1.0 (+https://huntbums.com; contact@huntbums.com)",
+ "min_season": "2022-23",
+ "ranking_min_hunters": 30,
+ "regions": {
+  "sac": {
+   "name": "Sacramento Valley",
+   "areas": [
+    "Sacramento",
+    "Delevan",
+    "Colusa",
+    "Sutter",
+    "Gray Lodge",
+    "Little Dry Creek",
+    "Howard Slough",
+    "Llano Seco",
+    "Yolo"
+   ]
+  },
+  "sui": {
+   "name": "Suisun Marsh",
+   "areas": [
+    "Grizzly Island",
+    "Joice Island",
+    "Island Slough",
+    "Goodyear Slough",
+    "West Family Unit"
+   ]
+  },
+  "sj": {
+   "name": "San Joaquin Valley",
+   "areas": [
+    "Los Banos",
+    "Volta",
+    "Mendota",
+    "Merced",
+    "San Luis",
+    "Kesterson",
+    "West Bear Creek",
+    "Freitas North",
+    "Freitas South",
+    "China Island",
+    "Gadwall Unit",
+    "Salt Slough",
+    "Kern"
+   ]
+  },
+  "so": {
+   "name": "Southern California",
+   "areas": [
+    "Wister",
+    "San Jacinto",
+    "Sonny Bono Salton Sea"
+   ]
+  },
+  "ne": {
+   "name": "Northeastern",
+   "areas": [
+    "Ash Creek",
+    "Butte Valley",
+    "Honey Lake (Dakin)",
+    "Honey Lake (Fleming)",
+    "Shasta Valley",
+    "Willow Creek"
+   ]
+  }
+ },
+ "aliases": {
+  "CHINA ISLAND (NO.GL)": "China Island",
+  "CHINA ISLAND (N GRASSLANDS)": "China Island",
+  "GADWALL (NO.GL)": "Gadwall Unit",
+  "GADWALL (N GRASSLANDS)": "Gadwall Unit",
+  "SALT SLOUGH (NO.GL)": "Salt Slough",
+  "SALT SLOUGH (N GRASSLANDS)": "Salt Slough",
+  "LITTLE DRY CK. (UBB)": "Little Dry Creek",
+  "LITTLE DRY CREEK (UBB)": "Little Dry Creek",
+  "HOWARD SLOUGH (UBB)": "Howard Slough",
+  "LLANO SECO (UBB)": "Llano Seco",
+  "SALTON SEA/SONNY BONO": "Sonny Bono Salton Sea",
+  "SALTON SEA/SONNY BONO (HAZARD UNIT)": "Sonny Bono Salton Sea",
+  "SONNY BONO SALTON SEA (HAZARD UNIT)": "Sonny Bono Salton Sea",
+  "HONEY LAKE-DAKIN": "Honey Lake (Dakin)",
+  "HONEY LAKE-FLEMING": "Honey Lake (Fleming)",
+  "WEST FAMILY JUNIOR UNIT": "West Family Unit"
+ },
+ "species": {
+  "AGWT": [
+   "Green-winged teal",
+   "duck"
+  ],
+  "NSHO": [
+   "Northern shoveler",
+   "duck"
+  ],
+  "MALL": [
+   "Mallard",
+   "duck"
+  ],
+  "AMWI": [
+   "American wigeon",
+   "duck"
+  ],
+  "GADW": [
+   "Gadwall",
+   "duck"
+  ],
+  "NOPI": [
+   "Northern pintail",
+   "duck"
+  ],
+  "CITE": [
+   "Cinnamon teal",
+   "duck"
+  ],
+  "RNDU": [
+   "Ring-necked duck",
+   "duck"
+  ],
+  "WODU": [
+   "Wood duck",
+   "duck"
+  ],
+  "BUFF": [
+   "Bufflehead",
+   "duck"
+  ],
+  "RUDU": [
+   "Ruddy duck",
+   "duck"
+  ],
+  "GOLD": [
+   "Goldeneye",
+   "duck"
+  ],
+  "SCAU": [
+   "Scaup",
+   "duck"
+  ],
+  "REDH": [
+   "Redhead",
+   "duck"
+  ],
+  "BWTE": [
+   "Blue-winged teal",
+   "duck"
+  ],
+  "CANV": [
+   "Canvasback",
+   "duck"
+  ],
+  "OTDU": [
+   "Other ducks",
+   "duck"
+  ],
+  "LSGO": [
+   "Snow goose",
+   "goose"
+  ],
+  "GWFG": [
+   "White-fronted goose",
+   "goose"
+  ],
+  "CAGO": [
+   "Canada goose",
+   "goose"
+  ],
+  "ROGO": [
+   "Ross's goose",
+   "goose"
+  ],
+  "ACGO": [
+   "Aleutian goose",
+   "goose"
+  ],
+  "OTGO": [
+   "Other geese",
+   "goose"
+  ]
+ },
+ "stale_after_days": 12
+}
