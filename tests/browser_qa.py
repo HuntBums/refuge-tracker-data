@@ -190,7 +190,7 @@ async def main():
             if clock:
                 await pg2.clock.install(time=clock)
             await pg2.route(re.compile(r'.*refuge-tracker.*'), handler)
-            html = open('/home/claude/work/out/a2_gen/index.html').read().replace('data-endpoint="/wp-json/huntbums/v1/refuge-tracker" data-source2=""', 'data-endpoint="https://example.test/wp-json/huntbums/v1/refuge-tracker" data-source2="https://example.test/data/refuge-tracker-public.json"')
+            html = open('/home/claude/work/out/a2_gen/index.html').read().replace('data-endpoint="" data-source2="https://raw.githubusercontent.com/HuntBums/refuge-tracker-data/main/data/dataset/public.json"', 'data-endpoint="https://example.test/wp-json/huntbums/v1/refuge-tracker" data-source2="https://example.test/data/refuge-tracker-public.json"')
             await pg2.route('https://example.test/tracker', lambda r: r.fulfill(body=html, content_type='text/html'))
             await pg2.goto('https://example.test/tracker'); await pg2.wait_for_timeout(1200)
             ok(label, await check(pg2) and not e2, e2[:1])
