@@ -1,12 +1,12 @@
 {
- "last_source_check": "2026-12-08T20:21:26Z",
- "last_check_result": "no_change",
- "last_successful_check": "2026-12-08T20:21:26Z",
+ "last_source_check": "2026-12-09T02:31:13Z",
+ "last_check_result": "updated",
+ "last_successful_check": "2026-12-09T02:31:13Z",
  "consecutive_failures": 0,
  "last_error": null,
- "last_data_update": "2026-12-02T03:37:49Z",
- "latest_hunt_date": "2026-11-29",
- "records": 5674,
+ "last_data_update": "2026-12-09T02:31:13Z",
+ "latest_hunt_date": "2026-12-06",
+ "records": 5774,
  "stale": false,
  "failed": [],
  "source_docs": [
@@ -22,6 +22,7 @@
   "248028",
   "248234",
   "249359",
-  "249394"
+  "249394",
+  "249475"
  ]
 }
