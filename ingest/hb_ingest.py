@@ -429,16 +429,31 @@ def run(data_dir, cfg, fetcher, now=None, recheck_days=7):
     return finish(0)
 
 
-def push(data_dir, endpoint, user, app_password, tries=3, pause=20):
-    """Send the dataset, status and static summary to the WordPress endpoint, retrying on network errors."""
+class PushRejected(Exception):
+    """The site answered, but not with the JSON the tracker plugin sends back."""
+
+
+def push(data_dir, endpoint, user, app_password, tries=4, pause=20):
+    """Send the dataset, status and static summary to the WordPress endpoint.
+
+    Retries on network errors, timeouts, 5xx/429/403 answers and on answers that are not
+    the plugin's JSON (an empty body or an HTML page from the host in front of WordPress).
+    """
     for i in range(tries):
+        last = i == tries - 1
         try:
             return _push(data_dir, endpoint, user, app_password)
         except urllib.error.HTTPError as e:
-            if e.code < 500 or i == tries - 1:
+            print('push attempt %d: HTTP %s' % (i + 1, e.code), file=sys.stderr)
+            if last or not (e.code >= 500 or e.code in (403, 429)):
                 raise
-        except (urllib.error.URLError, OSError):
-            if i == tries - 1:
+        except PushRejected as e:
+            print('push attempt %d: %s' % (i + 1, e), file=sys.stderr)
+            if last:
+                raise
+        except (urllib.error.URLError, OSError) as e:
+            print('push attempt %d: %s' % (i + 1, e), file=sys.stderr)
+            if last:
                 raise
         time.sleep(pause * (i + 1))
 
@@ -448,10 +463,19 @@ def _push(data_dir, endpoint, user, app_password):
                            status=json.load(open(os.path.join(data_dir, 'dataset', 'status.json'))),
                            summary=open(os.path.join(data_dir, 'dataset', 'summary.html'), encoding='utf-8').read())).encode('utf-8')
     req = urllib.request.Request(endpoint, data=body, method='POST', headers={
-        'Content-Type': 'application/json', 'User-Agent': 'HuntBumsRefugeTracker/1.0',
+        'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'HuntBumsRefugeTracker/1.0',
         'Authorization': 'Basic ' + base64.b64encode(('%s:%s' % (user, app_password)).encode()).decode()})
     with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode('utf-8'))
+        status, ctype = r.status, r.headers.get('Content-Type', '')
+        text = r.read().decode('utf-8', 'replace')
+    try:
+        out = json.loads(text.lstrip('\ufeff').strip())
+    except ValueError:
+        out = None
+    if not isinstance(out, dict) or 'dataset' not in out:
+        raise PushRejected('site answered HTTP %s (%s, %d bytes) without the tracker reply: %r'
+                           % (status, ctype or 'no content type', len(text), ' '.join(text.split())[:200]))
+    return out
 
 
 def main(argv=None):
