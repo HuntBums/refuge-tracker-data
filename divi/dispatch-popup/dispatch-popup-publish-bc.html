@@ -1,0 +1,859 @@
+<!-- HUNT BUMS: THE DISPATCH POPUP (Nov 2026 site styling; Dec 23, 2026: popup C, matched offers on article signups, test tracking, lasting cookies). Replaces the old #hbpop block in Divi > Theme Options > Integration > body code. -->
+<style>
+.hbpop-overlay{position:fixed;inset:0;background:rgba(10,10,9,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:2147483000;display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .3s ease}
+.hbpop-overlay.hbpop-open{display:flex!important}
+.hbpop-overlay.hbpop-show{opacity:1}
+html.hbpop-lock,html.hbpop-lock body{overflow:hidden!important}
+#hbpop .hbpop{position:relative;display:grid;grid-template-columns:300px 1fr;background:#151514;max-width:880px;width:100%;max-height:calc(100vh - 40px);border:1px solid rgba(244,239,226,.14);border-top:3px solid #EE7838;box-shadow:0 32px 80px rgba(0,0,0,.7);font-family:'Source Sans 3',system-ui,Arial,sans-serif;color:#E6E0D0;transform:translateY(18px);transition:transform .35s cubic-bezier(.2,.7,.2,1);overflow:hidden;outline:none;text-align:left}
+#hbpop.hbpop-show .hbpop{transform:translateY(0)}
+#hbpop .hbpop *{box-sizing:border-box;margin:0;padding:0}
+#hbpop .hbpop__photo{position:relative;min-height:100%;background:#1d1c1a url('https://huntbums.com/wp-content/uploads/2025/10/Untitled-design-copy-1280x960.jpg') 38% center/cover no-repeat}
+#hbpop .hbpop__photo:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(21,21,20,.94) 0%,rgba(21,21,20,.35) 38%,rgba(21,21,20,0) 62%)}
+#hbpop .hbpop__photoline{position:absolute;left:26px;right:22px;bottom:26px;z-index:1;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:25px;line-height:1.2;color:#ECE2C6}
+#hbpop .hbpop__photoline small{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-style:normal;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#EE7838;margin-bottom:10px}
+#hbpop .hbpop__body{padding:38px 40px 26px;min-height:470px;display:flex;flex-direction:column;overflow-y:auto}
+#hbpop .hbpop__close{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;background:rgba(21,21,20,.6)!important;border:1.5px solid rgba(244,239,226,.3)!important;border-radius:0!important;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s;-webkit-appearance:none;appearance:none}
+#hbpop .hbpop__close svg{width:15px;height:15px;stroke:#F4EFE2;stroke-width:2;transition:stroke .2s}
+#hbpop .hbpop__close:hover{background:#EE7838!important;border-color:#EE7838!important}
+#hbpop .hbpop__close:hover svg{stroke:#151514}
+#hbpop .hbpop__lab{display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:11.5px!important;font-weight:500!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:#EE7838!important;line-height:1.5!important;margin-bottom:16px!important}
+#hbpop .hbpop__lab:before{content:'';width:34px;height:1.5px;background:#EE7838;flex-shrink:0}
+#hbpop .hbpop__lab em{font-style:normal;font-weight:700;font-size:10.5px;letter-spacing:.18em;color:#EE7838;border:1.5px solid #EE7838;border-radius:2px;padding:3px 7px 2px}
+#hbpop .hbpop__h{font-family:'Oswald','Arial Narrow',sans-serif!important;font-size:50px!important;font-weight:700!important;line-height:.95!important;letter-spacing:.005em!important;text-transform:uppercase!important;color:#F4EFE2!important;margin:0 0 12px!important;padding:0!important;text-wrap:balance}
+#hbpop .hbpop__h span{display:block}
+#hbpop .hbpop__h .hbpop__hl{color:#EE7838!important}
+#hbpop .hbpop__h--sm{font-size:38px!important;line-height:1!important;margin-bottom:16px!important}
+#hbpop .hbpop__h--sm span,#hbpop .hbpop__h--line span{display:inline}
+#hbpop .hbpop__deck{font-family:'Playfair Display',Georgia,serif!important;font-style:italic!important;font-weight:400!important;font-size:21px!important;line-height:1.25!important;color:#ECE2C6!important;margin-bottom:8px!important}
+#hbpop .hbpop__sub{font-size:16px!important;line-height:1.5!important;color:#E6E0D0!important;margin-bottom:18px!important;text-wrap:pretty}
+#hbpop .hbpop__sub strong{color:#F4EFE2;font-weight:700}
+#hbpop .hbpop__ask{font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:10.5px!important;font-weight:700!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#B9B19C!important;line-height:1.4!important;margin-bottom:9px!important}
+#hbpop .hbpop__step{display:none;flex-direction:column;flex:1}
+#hbpop .hbpop__step.hbpop__step--on{display:flex;animation:hbpopIn .3s ease both}
+@keyframes hbpopIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#hbpop .hbpop__picks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:6px}
+#hbpop .hbpop__pick{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:12px 14px 13px!important;background:rgba(244,239,226,.04)!important;border:1.5px solid rgba(244,239,226,.26)!important;border-radius:0!important;color:#F4EFE2!important;cursor:pointer;transition:background .18s,border-color .18s,transform .18s;-webkit-appearance:none;appearance:none;font-family:'Source Sans 3',system-ui,Arial,sans-serif!important;line-height:1.3!important;text-transform:none!important;letter-spacing:0!important}
+#hbpop .hbpop__pick b{display:block;font-family:'Oswald','Arial Narrow',sans-serif;font-size:16.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.25;color:#F4EFE2}
+#hbpop .hbpop__pick small{display:block;font-size:13px;font-weight:400;line-height:1.35;color:#B9B19C;margin-top:2px}
+#hbpop .hbpop__pick svg{width:17px;height:17px;stroke:#EE7838;stroke-width:2.5;fill:none;flex-shrink:0;transition:transform .18s}
+#hbpop .hbpop__pick:hover,#hbpop .hbpop__pick:focus-visible{border-color:#EE7838!important;background:rgba(238,120,56,.12)!important}
+#hbpop .hbpop__pick:hover svg,#hbpop .hbpop__pick:focus-visible svg{transform:translateX(4px)}
+#hbpop .hbpop__pick:active{transform:scale(.985)}
+#hbpop .hbpop__pick--all{grid-column:1 / -1;padding:11px 14px 12px!important}
+#hbpop .hbpop__pick--all b{display:inline;margin-right:8px}
+#hbpop .hbpop__pick--all small{display:inline;font-size:14px}
+#hbpop .hbpop__back{align-self:flex-start;background:none!important;border:none!important;color:#B9B19C!important;font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:10.5px!important;font-weight:500!important;letter-spacing:.16em!important;text-transform:uppercase!important;cursor:pointer;padding:4px 0!important;margin-bottom:14px!important}
+#hbpop .hbpop__back:hover{color:#EE7838!important}
+#hbpop .hbpop__promise{list-style:none!important;margin:0 0 18px!important;padding:0!important;display:grid;gap:8px}
+#hbpop .hbpop__promise li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.4;color:#E6E0D0;list-style:none!important}
+#hbpop .hbpop__promise svg{width:15px;height:15px;stroke:#EE7838;stroke-width:3;fill:none;flex-shrink:0;margin-top:4px}
+#hbpop .hbpop__proof{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-top:16px;border-top:1px solid rgba(244,239,226,.14)}
+#hbpop .hbpop__faces{display:flex;flex-shrink:0}
+#hbpop .hbpop__faces img{width:30px;height:30px;border-radius:50%;border:2px solid #151514;object-fit:cover;margin-left:-9px;background:#333;display:block}
+#hbpop .hbpop__faces img:first-child{margin-left:0}
+#hbpop .hbpop__proof span{font-size:13.5px;line-height:1.35;color:#B9B19C}
+#hbpop .hbpop__proof strong{color:#F4EFE2;font-weight:700}
+#hbpop .hbpop__form{width:100%}
+#hbpop .hbpop__row{display:flex;gap:0}
+#hbpop .hbpop__sr{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+#hbpop .hbpop__form input[type="email"]{flex:1;min-width:0;width:100%;height:auto!important;font-family:'Source Sans 3',system-ui,Arial,sans-serif!important;font-size:16px!important;line-height:1.3!important;padding:16px 18px!important;border:1.5px solid #F6EFDC!important;border-right:none!important;background:#F6EFDC!important;color:#151514!important;outline:none;border-radius:0!important;-webkit-appearance:none;appearance:none;transition:box-shadow .2s}
+#hbpop .hbpop__form input[type="email"]::placeholder{color:#6B6452;opacity:1}
+#hbpop .hbpop__form input[type="email"]:focus{box-shadow:inset 0 0 0 2px #EE7838}
+#hbpop .hbpop__form button[type="submit"]{font-family:'Oswald','Arial Narrow',sans-serif!important;font-size:15px!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:.14em!important;line-height:1.2!important;padding:16px 26px!important;background:#EE7838!important;color:#151514!important;border:1.5px solid #EE7838!important;cursor:pointer;transition:background .2s,border-color .2s;border-radius:0!important;-webkit-appearance:none;appearance:none;white-space:nowrap}
+#hbpop .hbpop__form button[type="submit"]:hover,#hbpop .hbpop__form button[type="submit"]:focus-visible{background:#F4EFE2!important;border-color:#F4EFE2!important}
+#hbpop .hbpop__form button[type="submit"][disabled]{opacity:.7;cursor:wait}
+#hbpop .hbpop__privacy{font-size:12.5px!important;line-height:1.4!important;color:#B9B19C!important;margin-top:11px!important}
+#hbpop .hbpop__privacy a{color:#E6E0D0!important;text-decoration:underline!important;text-underline-offset:3px;white-space:nowrap}
+#hbpop .hbpop__privacy a:hover{color:#EE7838!important}
+#hbpop .hbpop__err{display:none;font-size:14px!important;line-height:1.4!important;font-weight:600;color:#FFB38A!important;margin-top:10px!important}
+#hbpop .hbpop__fix{display:none;margin-top:8px;background:none!important;border:none!important;padding:0!important;font-family:'Source Sans 3',system-ui,Arial,sans-serif!important;font-size:14px!important;color:#EE7838!important;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;text-transform:none!important;letter-spacing:0!important}
+#hbpop .hbpop__msg{justify-content:center}
+#hbpop .hbpop__msg p{font-size:17px!important;line-height:1.5!important;color:#E6E0D0!important;margin-bottom:22px!important;text-wrap:pretty}
+#hbpop .hbpop__msg p.hbpop__lab{margin-bottom:16px!important}
+#hbpop .hbpop__cta{align-self:flex-start;display:inline-block;font-family:'Oswald','Arial Narrow',sans-serif!important;font-size:15px!important;font-weight:600!important;letter-spacing:.14em!important;text-transform:uppercase!important;line-height:1.2!important;color:#151514!important;background:#EE7838!important;border:1.5px solid #EE7838!important;padding:15px 26px!important;text-decoration:none!important;transition:background .2s,border-color .2s}
+#hbpop .hbpop__cta:hover{background:#F4EFE2!important;border-color:#F4EFE2!important}
+#hbpop .hbpop__skip{display:block;align-self:flex-start;margin-top:auto!important;padding:16px 0 0!important;font-family:'Source Sans 3',system-ui,Arial,sans-serif!important;font-size:13.5px!important;color:#9A927E!important;cursor:pointer;background:none!important;border:none!important;text-align:left;text-transform:none!important;letter-spacing:0!important;transition:color .2s}
+#hbpop .hbpop__skip:hover{color:#F4EFE2!important;text-decoration:underline}
+#hbpop button:focus-visible,#hbpop a:focus-visible{outline:2px solid #EE7838!important;outline-offset:2px}
+@media(max-width:768px){
+.hbpop-overlay{padding:0;align-items:flex-end}
+#hbpop .hbpop{grid-template-columns:1fr;max-width:100%;max-height:92vh;max-height:92dvh;border-left:none;border-right:none;border-bottom:none;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(40px)}
+#hbpop .hbpop__photo{min-height:104px;height:104px;background-position:center 58%}
+#hbpop .hbpop__photo:after{background:linear-gradient(to top,#151514 0%,rgba(21,21,20,.25) 75%)}
+#hbpop .hbpop__photoline{left:22px;bottom:10px;font-size:18px}
+#hbpop .hbpop__photoline small{margin-bottom:5px;font-size:10px}
+#hbpop .hbpop__body{padding:16px 22px calc(18px + env(safe-area-inset-bottom));min-height:0;overflow:visible}
+#hbpop .hbpop__close{top:10px;right:10px;width:44px;height:44px;background:rgba(21,21,20,.85)!important;border-color:rgba(244,239,226,.6)!important}
+#hbpop .hbpop__close svg{width:18px;height:18px}
+#hbpop .hbpop__lab{margin-bottom:10px!important}
+#hbpop .hbpop__h{font-size:38px!important;margin-bottom:8px!important}
+#hbpop .hbpop__h--sm{font-size:30px!important;margin-bottom:12px!important}
+#hbpop .hbpop__deck{font-size:18px!important;margin-bottom:6px!important}
+#hbpop .hbpop__sub{font-size:15px!important;margin-bottom:14px!important}
+#hbpop .hbpop__picks{gap:8px}
+#hbpop .hbpop__pick{padding:11px 12px 12px!important}
+#hbpop .hbpop__pick b{font-size:15.5px}
+#hbpop .hbpop__pick small{font-size:12.5px}
+#hbpop .hbpop__row{flex-direction:column;gap:8px}
+#hbpop .hbpop__form input[type="email"]{border-right:1.5px solid #F6EFDC!important}
+#hbpop .hbpop__form button[type="submit"]{width:100%;padding:17px 20px!important}
+#hbpop .hbpop__skip{padding-top:14px!important;min-height:38px}
+}
+@media(max-width:360px){#hbpop .hbpop__picks{grid-template-columns:1fr}#hbpop .hbpop__pick small{display:none}#hbpop .hbpop__pick--all small{display:inline}}
+@media(max-height:620px) and (min-width:769px){#hbpop .hbpop__body{min-height:0;padding-top:26px}#hbpop .hbpop__h{font-size:40px!important}}
+@media(prefers-reduced-motion:reduce){.hbpop-overlay,#hbpop .hbpop,#hbpop .hbpop__pick,#hbpop .hbpop__pick svg{transition:none!important}#hbpop .hbpop__step.hbpop__step--on{animation:none}}
+/* Phone fit, Dec 22 2026: every lane and the No thanks link show without scrolling */
+@media(max-width:768px){#hbpop .hbpop__photo{min-height:56px;height:56px}#hbpop .hbpop__photoline{bottom:7px;font-size:16px}#hbpop .hbpop__photoline small{margin-bottom:3px}#hbpop .hbpop__close{top:6px}#hbpop .hbpop__body{padding-top:12px}#hbpop .hbpop__lab{margin-bottom:8px!important}#hbpop .hbpop__h{font-size:34px!important;margin-bottom:6px!important}#hbpop .hbpop__sub{margin-bottom:10px!important}#hbpop .hbpop__picks{gap:6px}#hbpop .hbpop__pick{padding:9px 11px 10px!important}#hbpop .hbpop__pick b{font-size:14.5px;letter-spacing:.03em}#hbpop .hbpop__skip{padding-top:8px!important}}
+@media(max-width:380px){#hbpop .hbpop__body{padding-left:16px!important;padding-right:16px!important}#hbpop .hbpop__pick{padding:9px 9px 10px!important}#hbpop .hbpop__pick small{font-size:12px}}
+@media(max-width:360px){#hbpop .hbpop__picks{grid-template-columns:1fr 1fr}}
+@media(max-width:340px){#hbpop .hbpop__h{font-size:27px!important}}
+@media(max-width:768px) and (max-height:650px){#hbpop .hbpop__photo{display:none}#hbpop .hbpop__back{margin-bottom:8px!important}#hbpop .hbpop__promise{margin-bottom:10px!important}#hbpop .hbpop__proof{margin-bottom:10px!important}}
+@media(max-width:768px) and (max-height:590px){#hbpop .hbpop__pick small{display:none}#hbpop .hbpop__pick--all small{display:inline}#hbpop .hbpop__faces{display:none}}
+/* Popup v2: offer headline on step 1; on phones the email step fills the screen with the field on top */
+#hbpop.hbpop-v2 .hbpop__deck{display:none!important}
+@media(max-width:768px){#hbpop.hbpop-v2[data-step="2"]{align-items:flex-start!important}#hbpop.hbpop-v2[data-step="2"] .hbpop{height:100%!important;max-height:100dvh!important}#hbpop.hbpop-v2[data-step="2"] .hbpop__photo{display:none!important}#hbpop.hbpop-v2[data-step="2"] .hbpop__body{padding-top:20px!important}#hbpop.hbpop-v2 #hbpop-back{order:1}#hbpop.hbpop-v2 #hbpop-h2{order:2;margin-bottom:12px!important}#hbpop.hbpop-v2 #hbpop-form{order:3;margin-bottom:20px!important}#hbpop.hbpop-v2 #hbpop-promise{order:4}#hbpop.hbpop-v2 #hbpop-step2 .hbpop__proof{order:5;margin-bottom:6px!important}#hbpop.hbpop-v2 #hbpop-skip2{order:6}}
+/* Popup v2: taller photo on step 1 so the hunter and dog show; dark page edge while the popup is open */
+@media(max-width:768px) and (min-height:610px){#hbpop.hbpop-v2:not([data-step="2"]):not([data-step="3"]) .hbpop__photo{display:block!important;min-height:0!important;height:clamp(88px,calc(92dvh - 472px),190px)!important;background-position:50% 76%!important}#hbpop.hbpop-v2 .hbpop__photo::after{background:linear-gradient(to top,#151514 0%,rgba(21,21,20,.6) 20%,rgba(21,21,20,0) 52%)!important}}
+@media(max-width:768px) and (min-height:610px) and (max-height:645px){#hbpop.hbpop-v2 .hbpop__photoline small{display:none!important}}
+@media(max-width:768px) and (min-width:361px) and (min-height:506px) and (max-height:590px){#hbpop.hbpop-v2 .hbpop__pick small{display:block!important}}
+html.hbpop-lock:has(#hbpop.hbpop-v2),html.hbpop-lock:has(#hbpop.hbpop-v2) body{background-color:#151514!important}
+</style>
+
+<div  class="hbpop-overlay" id="hbpop" role="dialog" aria-modal="true" aria-labelledby="hbpop-title" aria-hidden="true">
+  <div  class="hbpop" id="hbpop-card" tabindex="-1">
+    <button type="button" class="hbpop__close" id="hbpop-close" aria-label="Close">
+      <svg viewbox="0 0 24 24" fill="none" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div  class="hbpop__photo" aria-hidden="true">
+      <div class="hbpop__photoline"><small>Hunt Bums · Est. 2020</small>See You Out There.</div>
+    </div>
+    <div  class="hbpop__body">
+
+      <!-- STEP 1 -->
+      <div class="hbpop__step hbpop__step--on" id="hbpop-step1">
+        <p class="hbpop__lab">The Dispatch <em>Free</em></p>
+        <h3 class="hbpop__h" id="hbpop-title"><span>Never Out</span> <span class="hbpop__hl">of Season.</span></h3>
+        <p class="hbpop__deck">Neither are we.</p>
+        <p class="hbpop__sub">New stories, gun and gear reviews, guides, and research from the Hunt Bums crew, sent to <strong>15,000+ hunters</strong>. Pick a lane and your first email brings the guides for it.</p>
+        <p class="hbpop__ask" id="hbpop-ask">Pick your lane</p>
+        <div class="hbpop__picks" role="group" aria-labelledby="hbpop-ask">
+          <button type="button" class="hbpop__pick" data-hunts="Waterfowl">
+            <span><b>Waterfowl</b><small>Shotguns, loads, waders, season dates</small></span>
+            <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+          <button type="button" class="hbpop__pick" data-hunts="Big Game">
+            <span><b>Big Game</b><small>Rifles, optics, saddles, draws</small></span>
+            <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+          <button type="button" class="hbpop__pick" data-hunts="Bird Hunting">
+            <span><b>Bird Hunting</b><small>Upland guns, turkey, dove, dogs</small></span>
+            <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+          <button type="button" class="hbpop__pick" data-hunts="Firearms and Gear">
+            <span><b>Firearms &amp; Gear</b><small>Rifles, pistols, red dots, packs</small></span>
+            <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+          <button type="button" class="hbpop__pick hbpop__pick--all" data-hunts="All of it">
+            <span><b>All of it.</b><small>I hunt whatever’s open.</small></span>
+            <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+        </div>
+        <button class="hbpop__skip" id="hbpop-skip1" type="button">No thanks, I’ll keep guessing on gear</button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="hbpop__step" id="hbpop-step2">
+        <button type="button" class="hbpop__back" id="hbpop-back">← Change pick</button>
+        <h3 class="hbpop__h hbpop__h--sm" id="hbpop-h2">Good call.</h3>
+        <ul class="hbpop__promise" id="hbpop-promise"></ul>
+        <div class="hbpop__proof">
+          <div class="hbpop__faces" aria-hidden="true">
+            <img src="https://huntbums.com/wp-content/uploads/2024/08/IMG_1756-150x150.jpg" alt="" width="30" height="30" data-no-lazy="1" data-skip-lazy="1">
+            <img src="https://huntbums.com/wp-content/uploads/2021/10/Dru-Yoder-Hunt-Bums-150x150.webp" alt="" width="30" height="30" data-no-lazy="1" data-skip-lazy="1">
+            <img src="https://huntbums.com/wp-content/uploads/2022/02/JasonPintailCA-150x150.jpeg" alt="" width="30" height="30" data-no-lazy="1" data-skip-lazy="1">
+            <img src="https://huntbums.com/wp-content/uploads/2022/04/MattH-e1650919601580-150x150.jpeg" alt="" width="30" height="30" data-no-lazy="1" data-skip-lazy="1">
+            <img src="https://huntbums.com/wp-content/uploads/2024/08/IMG_4415-150x150.jpg" alt="" width="30" height="30" data-no-lazy="1" data-skip-lazy="1">
+          </div>
+          <span><strong>15,000+ hunters</strong> already get it. Our reviews aren’t for sale.</span>
+        </div>
+        <form class="hbpop__form" id="hbpop-form" novalidate>
+          <div class="hbpop__row">
+            <label class="hbpop__sr" for="hbpop-email">Email address</label>
+            <input type="email" id="hbpop-email" name="EMAIL" placeholder="Your email address" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email" enterkeyhint="send" aria-describedby="hbpop-err" required>
+            <button type="submit" id="hbpop-submit">Join the Crew</button>
+          </div>
+          <p class="hbpop__err" id="hbpop-err" role="alert"></p>
+          <button type="button" class="hbpop__fix" id="hbpop-fix"></button>
+          <p class="hbpop__privacy">Free. No spam. Unsubscribe anytime. <a href="https://us11.campaign-archive.com/home/?u=5508a9b6f21263363f49ed167&amp;id=c6ceabc34b" target="_blank" rel="noopener">See past issues →</a></p>
+        </form>
+        <button class="hbpop__skip" id="hbpop-skip2" type="button">Not now</button>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="hbpop__step hbpop__msg" id="hbpop-step3" role="status">
+        <p class="hbpop__lab">The Dispatch</p>
+        <h3 class="hbpop__h hbpop__h--line" id="hbpop-h3"><span>You’re</span> <span class="hbpop__hl">In.</span></h3>
+        <p id="hbpop-done">Welcome to the crew. The guides are headed to your inbox.</p>
+        <a class="hbpop__cta" id="hbpop-donelink" href="https://huntbums.com/blog/">Read the Latest →</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style id="hbpop-b-css">
+/* Popup test B: email field on the first screen, lane optional */
+#hbpop.hbpop-b .hbpop__ask,#hbpop.hbpop-b .hbpop__picks{display:none!important}
+#hbpop.hbpop-b .hbpop__sub{margin-bottom:16px!important}
+#hbpop.hbpop-b .hbpop__lanes{margin-top:16px}
+#hbpop.hbpop-b .hbpop__lanelab{font-family:'JetBrains Mono',ui-monospace,monospace!important;font-size:10.5px!important;font-weight:700!important;letter-spacing:.16em!important;text-transform:uppercase!important;color:#B9B19C!important;line-height:1.4!important;margin-bottom:8px!important}
+#hbpop.hbpop-b .hbpop__chips{display:flex;flex-wrap:wrap;gap:7px}
+#hbpop.hbpop-b .hbpop__chip{font-family:'Oswald','Arial Narrow',sans-serif!important;font-size:13.5px!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:uppercase!important;line-height:1.2!important;padding:9px 12px!important;min-height:38px;background:rgba(244,239,226,.04)!important;border:1.5px solid rgba(244,239,226,.26)!important;border-radius:0!important;color:#D8D1BE!important;cursor:pointer;-webkit-appearance:none;appearance:none;transition:background .18s,border-color .18s,color .18s}
+#hbpop.hbpop-b .hbpop__chip:hover{border-color:#EE7838!important}
+#hbpop.hbpop-b .hbpop__chip[aria-pressed="true"]{background:rgba(238,120,56,.18)!important;border-color:#EE7838!important;color:#F4EFE2!important}
+#hbpop.hbpop-b .hbpop__privacy{margin-top:14px!important}
+@media(min-width:769px){#hbpop.hbpop-b .hbpop__chips{gap:6px;flex-wrap:nowrap}#hbpop.hbpop-b .hbpop__chip{font-size:12.5px!important;padding:9px 9px!important;white-space:nowrap}}
+@media(max-width:768px){
+#hbpop.hbpop-b .hbpop__chip{font-size:13px!important;padding:9px 10px!important;min-height:40px}
+.hbpop-overlay.hbpop-b.hbpop-typing{align-items:flex-start}
+#hbpop.hbpop-b.hbpop-typing .hbpop{max-height:100vh;max-height:100dvh}
+#hbpop.hbpop-b.hbpop-typing .hbpop__photo,#hbpop.hbpop-b.hbpop-typing .hbpop__deck,#hbpop.hbpop-b.hbpop-typing .hbpop__sub{display:none!important}
+#hbpop.hbpop-b.hbpop-typing .hbpop__h{font-size:28px!important}
+#hbpop.hbpop-b.hbpop-typing .hbpop__h span{display:inline}
+}
+</style>
+
+<style id="hbpop-c-css">
+/* Popup C: B's layout with a headline that names what the reader gets */
+#hbpop.hbpop-c .hbpop__deck{display:none!important}
+#hbpop.hbpop-c .hbpop__h{font-size:40px!important;line-height:1!important;margin-bottom:12px!important}
+#hbpop.hbpop-c .hbpop__sub{font-size:17px!important}
+#hbpop.hbpop-c .hbpop__privacy strong{color:#F4EFE2!important;font-weight:700!important}
+@media(max-width:768px){
+#hbpop.hbpop-c .hbpop__h{font-size:31px!important;margin-bottom:10px!important}
+#hbpop.hbpop-c .hbpop__h span{display:block}
+#hbpop.hbpop-c .hbpop__sub{font-size:16px!important}
+#hbpop.hbpop-c .hbpop__photoline{display:none!important}
+#hbpop.hbpop-c .hbpop__photo{min-height:64px!important;height:64px!important}
+#hbpop.hbpop-c.hbpop-typing .hbpop__h{font-size:24px!important}
+#hbpop.hbpop-c.hbpop-typing .hbpop__h span{display:inline}
+#hbpop.hbpop-c.hbpop-typing .hbpop__sub{display:block!important;font-size:14.5px!important;margin-bottom:10px!important}
+}
+@media(max-width:380px){#hbpop.hbpop-c .hbpop__h{font-size:27px!important}}
+</style>
+
+<script>
+(function(){
+  var pop = document.getElementById('hbpop');
+  if (!pop || pop.getAttribute('data-hbpop-ready')) return;
+  pop.setAttribute('data-hbpop-ready', '1');
+  /* Remember the first page of this visit for the signup log */
+  try { if (!window.sessionStorage.getItem('hbd_l')) window.sessionStorage.setItem('hbd_l', window.location.pathname.slice(0, 160)); } catch (e) {}
+  function $(id){ return document.getElementById(id); }
+  var card = $('hbpop-card'), closeBtn = $('hbpop-close'), back = $('hbpop-back');
+  var step1 = $('hbpop-step1'), step2 = $('hbpop-step2'), step3 = $('hbpop-step3');
+  var h2 = $('hbpop-h2'), promise = $('hbpop-promise'), doneLink = $('hbpop-donelink');
+  var form = $('hbpop-form'), emailEl = $('hbpop-email'), btn = $('hbpop-submit'), err = $('hbpop-err'), fix = $('hbpop-fix');
+  /* Page cleanup code can remove these two blank elements. Put them back so picking a lane never stalls. */
+  if (form && !err) { err = document.createElement('p'); err.className = 'hbpop__err'; err.id = 'hbpop-err'; err.setAttribute('role', 'alert'); var hbRow = form.querySelector('.hbpop__row'); form.insertBefore(err, hbRow ? hbRow.nextSibling : form.firstChild); }
+  if (form && !fix) { fix = document.createElement('button'); fix.type = 'button'; fix.className = 'hbpop__fix'; fix.id = 'hbpop-fix'; form.insertBefore(fix, err ? err.nextSibling : null); }
+
+  var FORM_ID  = '103833';
+  var TEST     = /[?&]hbpop=test/.test(window.location.search);
+  var V2       = false; /* Dec 22, 2026: back on the previous popup design. Set to true for the v2 design. v2 can be previewed on any page with ?hbpop=v2 */
+  var PREVIEW  = /[?&]hbpop=(v2|b|c)\b/.test(window.location.search) || !!window.hbpopPreview;
+  /* WHICH POPUPS ARE LIVE. Change this one line.
+       'ab'  half of new visitors get A (pick a lane first), half get B (email field first). The test running since Dec 2026.
+       'bc'  half get B, half get C (B's layout with an offer matched to the page). Run this once B has beaten A.
+       'c'   everyone gets C.
+       'a'   everyone gets A, no test.
+     C can be previewed on any page with ?hbpop=c. A preview sends and tracks nothing. */
+  var TEST_MODE = 'bc';
+  /* true makes the refuge tracker page offer the refuge numbers by email every week.
+     Only turn it on once that weekly email is really being sent. */
+  var REFUGE_WEEKLY = false;
+  /* true gives the signup cards inside articles and the signup at the end of articles the offer for the article's lane,
+     in place of "Stay in Season." Set to false to leave them as they are. */
+  var MATCH_ARTICLE_FORMS = true;
+  var AB_ON    = TEST_MODE === 'ab' || TEST_MODE === 'bc';
+  var AB_COOKIE = TEST_MODE === 'bc' ? 'hbpop_ab2' : 'hbpop_ab';
+  var PVQ      = (window.location.search.match(/[?&]hbpop=(v2|b|c)\b/) || [])[1] || '';
+  var VARIANT  = (PVQ === 'b' || PVQ === 'c') ? PVQ : (PVQ === 'v2' ? 'a' : (TEST_MODE === 'c' ? 'c' : (TEST_MODE === 'bc' ? 'b' : 'a')));
+  var BTN_LABEL = 'Join the Crew';
+  var openReason = '';
+  var isMobile = window.innerWidth <= 768;
+  if (V2 || (PREVIEW && VARIANT === 'a')) { try { document.getElementById('hbpop').className += ' hbpop-v2'; var v2t = document.getElementById('hbpop-title'); if (v2t) { var v2s = v2t.getElementsByTagName('span'); if (v2s.length > 1) { v2s[0].textContent = 'Get the Guides'; v2s[1].textContent = 'for How You Hunt.'; } } var v2b = step1.querySelector('.hbpop__sub'); if (v2b) v2b.textContent = 'Free from the Hunt Bums crew. Pick a lane and your first email brings the guides for it.'; } catch (e) {} }
+  var path     = window.location.pathname;
+  var SKIP_PATHS = ['/dispatch', '/partner-with-us', '/wp-admin', '/wp-login'];
+  var PHOTO = 'https://huntbums.com/wp-content/uploads/2025/10/Untitled-design-copy-1280x960.jpg';
+  var NB = String.fromCharCode(160);
+  var hunts = 'All of it';
+  var currentStep = 1;
+
+  /* Site fonts, in case this page has not loaded them */
+  (function(){
+    var links = document.querySelectorAll('link[href*="fonts.googleapis.com/css"]');
+    var have = '';
+    for (var i = 0; i < links.length; i++) have += links[i].href + ' ';
+    if (/Oswald/.test(have) && /JetBrains/.test(have) && /Playfair/.test(have) && /Source\+Sans/.test(have)) return;
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@1,400&family=Source+Sans+3:wght@400;600;700&display=swap';
+    document.head.appendChild(l);
+  })();
+
+  /* Step 2 copy per pick. Every item is a published Hunt Bums piece. */
+  var COPY = {
+    'Waterfowl': {
+      h: 'Duck hunter.',
+      items: ['Best Waterfowl Shotguns of 2026, six guns the crew has hunted with', 'Best Waterfowl Loads of 2026, 20 steel loads compared', 'Best Duck Hunting Waders of 2026'],
+      link: 'https://huntbums.com/waterfowl-hunting-blog-hunt-bums/'
+    },
+    'Big Game': {
+      h: 'Big game.',
+      items: ['What You Actually Need to Start Saddle Hunting, and The Saddle Series', 'Rifle, optic, and rangefinder reviews as they publish', 'Draws, scouting, and access across species and terrain'],
+      link: 'https://huntbums.com/big-game-hunting-blog-hunt-bums/'
+    },
+    'Bird Hunting': {
+      h: 'Bird hunter.',
+      items: ['Choosing the Best Upland Shotgun, 25 options by gauge and bird', 'Turkey Hunting for Beginners: calls, setups, gear', 'The Browning Citori 825 review and the Destinations series'],
+      link: 'https://huntbums.com/upland-hunting-blog-hunt-bums/'
+    },
+    'Firearms and Gear': {
+      h: 'Gearhead.',
+      items: ['Rifle, shotgun, and pistol reviews from the crew that shot them', 'Pistol red dot and rifle optic coverage', 'Buyer’s guides on waders, boots, optics, and packs'],
+      link: 'https://huntbums.com/gear-depot-blog-hunt-bums/'
+    },
+    'All of it': {
+      h: 'All of it.',
+      items: ['Every story, review, and buyer’s guide as it publishes', 'Season dates and regulation explainers', 'The State of Waterfowl Hunting 2026 research'],
+      link: 'https://huntbums.com/blog/'
+    }
+  };
+
+  /* Offers for popup C and the article signup blocks. Each names pieces from COPY above, which are all published. */
+  var OFFER = {
+    'Waterfowl':         {a: 'Get Our 2026 Duck Gun,', b: 'Load & Wader Picks.', sub: 'Six shotguns the crew has hunted with. 20 steel loads compared. Free in your first email.'},
+    'Big Game':          {a: 'Get the Crew’s', b: 'Big Game Guides.', sub: 'Starts with what you actually need to saddle hunt. Rifle and optic reviews follow as they publish. Free.'},
+    'Bird Hunting':      {a: 'Get Our Upland Shotgun', b: '& Turkey Guides.', sub: '25 upland shotguns by gauge and bird. Turkey hunting for beginners. Free in your first email.'},
+    'Firearms and Gear': {a: 'Read the Review', b: 'Before You Buy.', sub: 'Rifle, shotgun, pistol, and optic reviews from the crew that shot them. Free in your inbox.'},
+    'All of it':         {a: 'Get the Guides', b: 'for How You Hunt.', sub: 'Gun and gear reviews, buyer’s guides, and season dates from the Hunt Bums crew. Free in your inbox.'}
+  };
+  var REFUGE_PATH = '/california-refuge-hunt-results';
+  var REFUGE_OFFER = {a: 'Get the Refuge Numbers', b: 'Every Week.', sub: 'New California refuge hunt results in your inbox when they post, plus the crew’s duck gun, load, and wader picks. Free.', btn: 'Send Me the Numbers'};
+  var onRefuge = REFUGE_WEEKLY && window.location.pathname.indexOf(REFUGE_PATH) === 0;
+  var lanePicked = false;
+  function pageLane(){
+    var l = (document.getElementById('hbt-nl-form') || {getAttribute: function(){ return ''; }}).getAttribute('data-lane') || '';
+    return OFFER[l] ? l : 'All of it';
+  }
+  function offerFor(lane){
+    if (onRefuge && !lanePicked) return REFUGE_OFFER;
+    return OFFER[lane] || OFFER['All of it'];
+  }
+
+  function tie(s){ var i = s.lastIndexOf(' '); return i > 0 ? s.slice(0, i) + NB + s.slice(i + 1) : s; }
+  function cookie(name){
+    try { var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)')); return m ? m[1] : ''; } catch(e){ return ''; }
+  }
+  function setCookie(name, val, days){
+    try { document.cookie = name + '=' + val + ';path=/;max-age=' + (days*86400) + ';SameSite=Lax'; } catch(e){}
+  }
+  /* Safari keeps a cookie set by script for 7 days at most. The site sets these again itself
+     (plugin "Hunt Bums Dispatch cookies"), which lasts. Without the plugin this quietly does nothing. */
+  var KEEP = ['hbpop_subscribed', 'hbpop_ab', 'hbpop_ab2'];
+  function keepCookies(force){
+    if (PREVIEW || !window.fetch) return;
+    try {
+      var has = false;
+      for (var i = 0; i < KEEP.length; i++) { if (cookie(KEEP[i])) has = true; }
+      if (!has) return;
+      if (!force && window.sessionStorage.getItem('hbpop_keep') === '1') return;
+      window.fetch('/wp-json/huntbums/v1/dispatch-keep', {method: 'POST', credentials: 'same-origin'})
+        .then(function(r){ if (r.ok) { try { window.sessionStorage.setItem('hbpop_keep', '1'); } catch(e){} } })['catch'](function(){});
+    } catch(e){}
+  }
+  function track(name, params){
+    if (PREVIEW) return;
+    try {
+      if (typeof window.gtag === 'function') { window.gtag('event', name, params || {}); }
+      else if (window.dataLayer && window.dataLayer.push) { var o = params || {}; o.event = name; window.dataLayer.push(o); }
+    } catch(e){}
+  }
+  function arrivedFromEmail(){
+    return /utm_(source|medium)=[^&]*(email|mailchimp|dispatch)/i.test(window.location.search);
+  }
+  function shouldSuppress(){
+    if (TEST || PREVIEW) return false;
+    if (cookie('hbpop_subscribed') === '1' || cookie('hbpop_dismissed') === '1') return true;
+    if (arrivedFromEmail()) { setCookie('hbpop_subscribed', '1', 365); keepCookies(true); return true; }
+    for (var i = 0; i < SKIP_PATHS.length; i++) { if (path.indexOf(SKIP_PATHS[i]) === 0) return true; }
+    return false;
+  }
+  function go(step, n){
+    step1.classList.remove('hbpop__step--on'); step2.classList.remove('hbpop__step--on'); step3.classList.remove('hbpop__step--on');
+    step.classList.add('hbpop__step--on');
+    currentStep = n;
+    try { document.getElementById('hbpop').setAttribute('data-step', String(n)); } catch (e) {}
+    pop.setAttribute('aria-labelledby', n === 1 ? 'hbpop-title' : (n === 2 ? 'hbpop-h2' : 'hbpop-h3'));
+  }
+
+  var lastFocus = null, hideTimer = null, doneTimer = null;
+  function isOpen(){ return pop.classList.contains('hbpop-show'); }
+  function showPop(reason){
+    if (isOpen()) return;
+    clearTimeout(hideTimer);
+    lastFocus = document.activeElement;
+    pop.classList.add('hbpop-open');
+    pop.setAttribute('aria-hidden', 'false');
+    void pop.offsetWidth;
+    pop.classList.add('hbpop-show');
+    document.documentElement.classList.add('hbpop-lock');
+    setTimeout(function(){ try { card.focus({preventScroll: true}); } catch(e){ try { card.focus(); } catch(e2){} } }, 60);
+    track('dispatch_popup_view', {page_path: path, trigger: typeof reason === 'string' ? reason : 'auto'});
+    openReason = typeof reason === 'string' ? reason : 'auto';
+    /* trigger "link" means the reader pressed Get The Dispatch. Leave those out when comparing popups. */
+    if (AB_ON) track('dispatch_popup_view_' + VARIANT, {page_path: path, trigger: openReason});
+  }
+  function hidePop(){
+    if (!pop.classList.contains('hbpop-open')) return;
+    clearTimeout(doneTimer);
+    pop.classList.remove('hbpop-show');
+    pop.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('hbpop-lock');
+    hideTimer = setTimeout(function(){ pop.classList.remove('hbpop-open'); }, 320);
+    try { if (lastFocus && lastFocus.focus && document.body.contains(lastFocus)) lastFocus.focus({preventScroll: true}); } catch(e){}
+  }
+  /* Closing it rests the popup for 2 days. The header button still opens it any time. */
+  function dismiss(){
+    var wasDone = currentStep === 3;
+    hidePop();
+    if (wasDone) return;
+    setCookie('hbpop_dismissed', '1', 2);
+    track('dispatch_popup_dismiss', {step: currentStep});
+  }
+
+  /* Step 1 picks */
+  var picks = pop.querySelectorAll('[data-hunts]');
+  function onPick(e){
+    hunts = e.currentTarget.getAttribute('data-hunts');
+    var c = COPY[hunts] || COPY['All of it'];
+    h2.innerHTML = '';
+    var a = document.createElement('span'); a.textContent = c.h + ' ';
+    var b = document.createElement('span'); b.className = 'hbpop__hl'; b.textContent = 'Good.';
+    h2.appendChild(a); h2.appendChild(b);
+    promise.innerHTML = '';
+    for (var i = 0; i < c.items.length; i++) {
+      var li = document.createElement('li');
+      li.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 7"></path></svg><span></span>';
+      li.querySelector('span').textContent = tie(c.items[i]);
+      promise.appendChild(li);
+    }
+    doneLink.href = c.link;
+    clearErr();
+    go(step2, 2);
+    track('dispatch_popup_lane', {lane: hunts});
+    if (isMobile) { try { emailEl.focus(); } catch(e){} } else { setTimeout(function(){ try { emailEl.focus(); } catch(e){} }, 150); }
+  }
+  for (var p = 0; p < picks.length; p++) picks[p].addEventListener('click', onPick);
+
+  /* Popup test. A is the popup as it stands. B puts the email field on the first screen and makes the lane optional.
+     ?hbpop=b previews B on any page without sending or tracking anything. */
+  if (AB_ON && !PREVIEW) {
+    var abX = TEST_MODE === 'bc' ? 'b' : 'a', abY = TEST_MODE === 'bc' ? 'c' : 'b';
+    var abc = cookie(AB_COOKIE);
+    if (abc !== abX && abc !== abY) { abc = Math.random() < 0.5 ? abX : abY; setCookie(AB_COOKIE, abc, 90); }
+    VARIANT = abc;
+  }
+  keepCookies(false);
+  var paintOffer = function(){};
+  if (VARIANT === 'b' || VARIANT === 'c') {
+    pop.className += VARIANT === 'c' ? ' hbpop-b hbpop-c' : ' hbpop-b';
+    var bSub = step1.querySelector('.hbpop__sub');
+    if (bSub) bSub.innerHTML = 'New stories, gun and gear reviews, guides, and research from the Hunt Bums crew, sent to <strong>15,000+ hunters</strong>.';
+    step1.insertBefore(form, $('hbpop-skip1'));
+    var bPage = (document.getElementById('hbt-nl-form') || {getAttribute: function(){ return ''; }}).getAttribute('data-lane') || '';
+    if (COPY[bPage]) hunts = bPage;
+    var bWrap = document.createElement('div'); bWrap.className = 'hbpop__lanes';
+    var bLab = document.createElement('p'); bLab.className = 'hbpop__lanelab'; bLab.id = 'hbpop-lanelab'; bLab.textContent = 'Your first email brings the guides for';
+    var bRow = document.createElement('div'); bRow.className = 'hbpop__chips'; bRow.setAttribute('role', 'group'); bRow.setAttribute('aria-labelledby', 'hbpop-lanelab');
+    var bNames = [['Waterfowl', 'Waterfowl'], ['Big Game', 'Big Game'], ['Bird Hunting', 'Bird Hunting'], ['Firearms and Gear', 'Firearms & Gear'], ['All of it', 'All of It']];
+    var bChips = [];
+    var bPaint = function(){
+      for (var i = 0; i < bChips.length; i++) { bChips[i].setAttribute('aria-pressed', bChips[i].getAttribute('data-lane') === hunts ? 'true' : 'false'); }
+      doneLink.href = (COPY[hunts] || COPY['All of it']).link;
+    };
+    for (var bi = 0; bi < bNames.length; bi++) {
+      (function(n){
+        var c = document.createElement('button'); c.type = 'button'; c.className = 'hbpop__chip'; c.setAttribute('data-lane', n[0]); c.textContent = n[1];
+        c.addEventListener('click', function(){ hunts = n[0]; lanePicked = true; bPaint(); paintOffer(); });
+        bChips.push(c); bRow.appendChild(c);
+      })(bNames[bi]);
+    }
+    bWrap.appendChild(bLab); bWrap.appendChild(bRow);
+    form.insertBefore(bWrap, form.querySelector('.hbpop__privacy'));
+    bPaint();
+    if (VARIANT === 'c') {
+      var cTitle = $('hbpop-title'), cSpans = cTitle ? cTitle.getElementsByTagName('span') : [];
+      var cPriv = form.querySelector('.hbpop__privacy'), cSkip = $('hbpop-skip1');
+      if (cPriv) cPriv.innerHTML = '<strong>15,000+ hunters</strong> get The Dispatch. Our reviews aren’t for sale. No spam. Unsubscribe anytime.';
+      if (cSkip) cSkip.textContent = 'No thanks';
+      paintOffer = function(){
+        var o = offerFor(hunts);
+        if (cSpans.length > 1) { cSpans[0].textContent = o.a; cSpans[1].textContent = o.b; }
+        if (bSub) bSub.textContent = tie(o.sub);
+        BTN_LABEL = o.btn || 'Send Me the Guides';
+        if (!btn.disabled) btn.textContent = BTN_LABEL;
+      };
+      paintOffer();
+    }
+    emailEl.addEventListener('focus', function(){ if (isMobile) pop.classList.add('hbpop-typing'); });
+    emailEl.addEventListener('blur', function(){ setTimeout(function(){ if (document.activeElement !== emailEl) pop.classList.remove('hbpop-typing'); }, 250); });
+  }
+  var typedOnce = false;
+  emailEl.addEventListener('input', function(){ if (!typedOnce) { typedOnce = true; if (AB_ON) track('dispatch_popup_typing_' + VARIANT, {trigger: openReason}); } });
+  back.addEventListener('click', function(){ go(step1, 1); try { picks[0].focus({preventScroll: true}); } catch(e){} });
+
+  closeBtn.addEventListener('click', dismiss);
+  $('hbpop-skip1').addEventListener('click', dismiss);
+  $('hbpop-skip2').addEventListener('click', dismiss);
+  pop.addEventListener('mousedown', function(e){ pop._down = e.target; });
+  pop.addEventListener('click', function(e){ if (e.target === pop && pop._down === pop) dismiss(); });
+  document.addEventListener('keydown', function(e){
+    if (!isOpen()) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { dismiss(); return; }
+    if (e.key !== 'Tab') return;
+    var all = pop.querySelectorAll('button, a[href], input');
+    var f = [];
+    for (var i = 0; i < all.length; i++) { if (all[i].offsetParent !== null && !all[i].disabled) f.push(all[i]); }
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1], cur = document.activeElement;
+    if (e.shiftKey && (cur === first || cur === card || !pop.contains(cur))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (cur === last || !pop.contains(cur))) { e.preventDefault(); first.focus(); }
+  });
+
+  /* Email checks */
+  var TYPOS = {'gmial.com':'gmail.com','gmai.com':'gmail.com','gmal.com':'gmail.com','gnail.com':'gmail.com','gmail.con':'gmail.com','gmail.co':'gmail.com','gmail.cm':'gmail.com','gmaill.com':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','hotmail.con':'hotmail.com','yaho.com':'yahoo.com','yahooo.com':'yahoo.com','yahoo.con':'yahoo.com','outlok.com':'outlook.com','outlook.con':'outlook.com','iclod.com':'icloud.com','icloud.con':'icloud.com','aol.con':'aol.com','comcast.con':'comcast.net'};
+  var typoAsked = '';
+  function clearErr(){ err.style.display = 'none'; err.textContent = ''; fix.style.display = 'none'; emailEl.removeAttribute('aria-invalid'); }
+  function showError(msg){
+    err.textContent = tie(msg || 'That didn’t go through. Check the address and try again.');
+    err.style.display = 'block';
+    emailEl.setAttribute('aria-invalid', 'true');
+    btn.disabled = false; btn.textContent = BTN_LABEL;
+  }
+  function suggestion(email){
+    var at = email.lastIndexOf('@');
+    var dom = email.slice(at + 1).toLowerCase();
+    return TYPOS[dom] ? email.slice(0, at + 1) + TYPOS[dom] : '';
+  }
+  fix.addEventListener('click', function(){
+    emailEl.value = fix.getAttribute('data-fix') || emailEl.value;
+    clearErr();
+    send();
+  });
+  emailEl.addEventListener('input', function(){ if (err.style.display === 'block') clearErr(); });
+
+  /* One sender for every Dispatch form. Each signup posts to the page the person is on, with the form's own element id,
+     so the signup alert reports the right page and the right form. The X-HB-Dispatch header asks the server
+     (WPCode snippet "Hunt Bums Dispatch signup result") for a plain answer: ok, or the reason it was rejected. */
+  var nativeFetch = window.fetch ? window.fetch.bind(window) : null;
+  function readResult(text){
+    var out = {state: 'unknown', text: '', raw: text};
+    try {
+      var j = JSON.parse(text);
+      if (j && j.hb_dispatch) {
+        var errs = j.errors || [];
+        var real = [];
+        for (var i = 0; i < errs.length; i++) { if (errs[i] !== 'already_subscribed') real.push(errs[i]); }
+        out.state = real.length ? 'error' : 'ok';
+        out.text = real.join(' ');
+      }
+    } catch(e){}
+    /* No plain answer from the server: count it as a signup only if the page says so. */
+    if (out.state === 'unknown') { out.state = /mc4wp-success/.test(text) ? 'ok' : 'error'; }
+    return out;
+  }
+  function mcPost(target, fd){
+    /* Signup source: where this visitor came from, the first page they saw, and the device. Read by the signup log (Tools > Dispatch Signups). */
+    try {
+      if (fd && fd.append && !(fd.has && fd.has('_hb_src'))) {
+        var hbss = window.sessionStorage;
+        fd.append('_hb_src', String(hbss.getItem('hbl_r') || '').slice(0, 60));
+        fd.append('_hb_land', String(hbss.getItem('hbd_l') || window.location.pathname).slice(0, 160));
+        fd.append('_hb_dev', window.innerWidth <= 768 ? 'phone' : ((navigator.maxTouchPoints > 0 && window.innerWidth <= 1366) ? 'tablet' : 'desktop'));
+      }
+    } catch (e) {}
+    return nativeFetch(target, { method: 'POST', body: fd, credentials: 'same-origin', headers: {'X-HB-Dispatch': '1'} })
+      .then(function(r){ if (!r.ok) { throw new Error('http ' + r.status); } return r.text(); })
+      .then(readResult);
+  }
+  /* The homepage, article, category and gift guide Dispatch forms post through fetch and look for a success or error marker in the reply.
+     This sends their own request on unchanged, plus the header, and hands back a reply that carries only the true marker.
+     Every other request passes through untouched. */
+  if (nativeFetch && window.Response && window.FormData) {
+    window.fetch = function(input, init){
+      var b = null;
+      try {
+        b = init && init.body;
+        if (!(typeof input === 'string' && b && b instanceof FormData && b.get && b.get('_mc4wp_form_id') && b.get('EMAIL'))) b = null;
+      } catch(e){ b = null; }
+      if (!b) return nativeFetch(input, init);
+      return mcPost(input, b).then(function(res){
+        if (res.state === 'ok') { setCookie('hbpop_subscribed', '1', 365); triggered = true; keepCookies(true); }
+        var body = res.state === 'unknown' ? res.raw : '<div class="' + (res.state === 'error' ? 'mc4wp-error' : 'mc4wp-success') + '"></div>';
+        return new Response(body, {status: 200, headers: {'Content-Type': 'text/html'}});
+      });
+    };
+  }
+
+  /* Older Dispatch forms used to reload the page. Send them in place, with the page's lane, and say what happened. */
+  document.addEventListener('submit', function(e){
+    var f = e.target;
+    if (e.defaultPrevented || !nativeFetch || !window.FormData || !f || !f.querySelector || pop.contains(f)) return;
+    var idf = f.querySelector('input[name="_mc4wp_form_id"]'), em = f.querySelector('[name="EMAIL"]');
+    if (!idf || idf.value !== FORM_ID || !em) return;
+    e.preventDefault();
+    var sb = f.querySelector('[type="submit"]'), prop = sb && sb.tagName === 'INPUT' ? 'value' : 'textContent', label = sb ? sb[prop] : '';
+    if (sb && sb.disabled) return;
+    var msg = f.querySelector('.hbd-msg');
+    if (!msg) { msg = document.createElement('p'); msg.className = 'hbd-msg'; msg.setAttribute('role', 'status'); msg.style.cssText = 'margin:12px 0 0;font-weight:600;line-height:1.4;color:inherit'; f.appendChild(msg); }
+    msg.textContent = '';
+    if (sb) { sb.disabled = true; sb[prop] = 'Sending...'; }
+    var fd = new FormData(f), nl = document.getElementById('hbt-nl-form');
+    var lane = (nl && nl.getAttribute('data-lane')) || 'All of it';
+    if (!fd.get('HUNTS')) fd.append('HUNTS', lane);
+    if (!fd.get('_mc4wp_timestamp')) fd.append('_mc4wp_timestamp', String(Math.floor(Date.now()/1000) - 30));
+    function fail(t){ msg.textContent = tie(t); if (sb) { sb.disabled = false; sb[prop] = label; } }
+    function run(retry){
+      return mcPost(window.location.href.split('#')[0], fd).then(function(res){
+        if (res.state === 'ok') {
+          for (var i = 0; i < f.children.length; i++) { if (f.children[i] !== msg) f.children[i].style.setProperty('display', 'none', 'important'); }
+          msg.textContent = tie('You’re in. The first email is headed to your inbox.');
+          setCookie('hbpop_subscribed', '1', 365);
+          track('generate_lead', {form_name: 'article_dispatch', lane: lane});
+          keepCookies(true);
+          return;
+        }
+        if (/invalid_email/.test(res.text)) { fail('That email doesn’t look right. Check it and try again.'); return; }
+        if (retry && fd['delete']) { fd['delete']('HUNTS'); return run(false); }
+        fail('That didn’t go through. Check the address and try again.');
+      });
+    }
+    run(true)['catch'](function(){ fail('That didn’t go through. Check your connection and try again.'); });
+  });
+
+  /* Dispatch buttons in the header: where the page has the full Dispatch form, go to the form itself with the email field in view. */
+  window.addEventListener('click', function(e){
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href$="#dispatch"]') : null;
+    var em = document.getElementById('hbx-nl-email');
+    if (!a || a.closest('#hbm-menu') || !em || !em.getBoundingClientRect().height) return;
+    e.preventDefault(); e.stopPropagation();
+    triggered = true;
+    function place(){ window.scrollTo(0, Math.max(0, em.getBoundingClientRect().top + window.pageYOffset - window.innerHeight * 0.62)); }
+    place();
+    setTimeout(function(){ place(); try { em.focus({preventScroll: true}); } catch(x){} }, 400);
+  }, true);
+
+  /* Submit: posts to Mailchimp for WP form 103833 from any page, no reload */
+  function showSuccess(){
+    go(step3, 3);
+    setCookie('hbpop_subscribed', '1', 365);
+    track('generate_lead', {form_name: 'dispatch_popup', lane: hunts, popup: VARIANT, trigger: openReason});
+    if (AB_ON) track('dispatch_popup_signup_' + VARIANT, {lane: hunts, trigger: openReason});
+    keepCookies(true);
+    try { doneLink.focus({preventScroll: true}); } catch(e){}
+    doneTimer = setTimeout(hidePop, 9000);
+  }
+  function send(){
+    clearErr();
+    var email = (emailEl.value || '').replace(/^\s+|\s+$/g, '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showError('That email doesn’t look right. Check it and try again.'); emailEl.focus(); return; }
+    var sug = suggestion(email);
+    if (sug && typoAsked !== email) {
+      typoAsked = email;
+      fix.textContent = 'Did you mean ' + sug + '? Tap to fix it.';
+      fix.setAttribute('data-fix', sug);
+      fix.style.display = 'block';
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Sending...';
+    if (PREVIEW) { setTimeout(showSuccess, 700); return; }
+    if (!nativeFetch || !window.FormData) { showError(); return; }
+    /* Posts to MC4WP from this page and reads the real answer. If Mailchimp rejects the HUNTS merge field, retries once without it so the signup still lands. */
+    function post(withHunts){
+      var fd = new FormData();
+      fd.append('EMAIL', email);
+      if (withHunts) fd.append('HUNTS', hunts);
+      fd.append('_mc4wp_form_id', FORM_ID);
+      fd.append('_mc4wp_form_element_id', (VARIANT === 'c' && onRefuge && !lanePicked) ? 'hbpop-form-refuge' : (VARIANT === 'c' ? 'hbpop-form-c' : (VARIANT === 'b' ? 'hbpop-form-b' : 'hbpop-form')));
+      fd.append('_mc4wp_honeypot', '');
+      fd.append('_mc4wp_timestamp', String(Math.floor(Date.now()/1000) - 30));
+      return mcPost(window.location.href.split('#')[0], fd).then(function(res){
+        if (res.state === 'ok' || res.state === 'unknown') { showSuccess(); return; }
+        if (/invalid_email/.test(res.text)) { showError('That email doesn’t look right. Check it and try again.'); return; }
+        if (withHunts) { return post(false); }
+        showError();
+      });
+    }
+    post(true)['catch'](function(){ showError('That didn’t go through. Check your connection and try again.'); });
+  }
+  form.addEventListener('submit', function(e){ e.preventDefault(); if (!btn.disabled) send(); });
+
+  /* "Get The Dispatch" links: where the page has its own signup section the site header scrolls to it, so this stays out of the way.
+     On every other page the link opens this popup in place. The selector list matches the header's own. */
+  var triggered = false;
+  function ownSignup(){
+    var sel = ['#dispatch', '.hbh-dispatch', '.hbx-dispatch', '.hbt-dispatch', '#hbt-nl-form'];
+    for (var s = 0; s < sel.length; s++) {
+      var n = document.querySelector(sel[s]);
+      if (n && n.getBoundingClientRect().height > 0 && window.getComputedStyle(n).visibility !== 'hidden') return true;
+    }
+    return false;
+  }
+  document.addEventListener('click', function(e){
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href$="#dispatch"]') : null;
+    if (!a) return;
+    triggered = true;
+    /* The phone header button opens this popup in place unless the page has a Dispatch section of its own (homepage, Dispatch page, hubs). */
+    var phoneBar = window.innerWidth <= 980 && a.classList.contains('hbm-dd') && !document.querySelector('#dispatch,.hbh-dispatch,.hbx-dispatch');
+    if (ownSignup() && !phoneBar) return;
+    e.preventDefault();
+    var menu = a.closest('#hbm-menu');
+    var closer = menu ? menu.querySelector('.hbm-close') : null;
+    if (closer) { try { closer.click(); } catch(err){} }
+    if (currentStep === 3 && cookie('hbpop_subscribed') !== '1') go(step1, 1);
+    setTimeout(function(){ showPop('link'); }, closer ? 160 : 0);
+  }, true);
+
+  /* Article signups. The article template adds signup cards partway down each article and a signup section at the end,
+     all headed "Stay in Season." This gives them the offer for the article's lane. They keep their own senders and tracking. */
+  (function(){
+    if (!MATCH_ARTICLE_FORMS) return;
+    function paintArticle(){
+      try {
+        var endForm = document.getElementById('hbt-nl-form');
+        if (!endForm) return;
+        var o = offerFor(pageLane()), label = o.btn || 'Send Me the Guides', head = o.a + ' ' + o.b;
+        var sec = endForm.closest ? endForm.closest('.hbt-dispatch') : null;
+        if (sec && !sec.getAttribute('data-hb-offer')) {
+          sec.setAttribute('data-hb-offer', '1');
+          var eh = sec.querySelector('#hbt-nl-h'), ed = sec.querySelector('.hbt-ddek'), eb = sec.querySelector('#hbt-nl-btn');
+          if (eh) eh.textContent = head;
+          if (ed) ed.textContent = tie(o.sub + ' Join 15,000+ hunters who get The Dispatch.');
+          if (eb) eb.textContent = label;
+        }
+        var cards = document.querySelectorAll('.hbt-inl');
+        for (var i = 0; i < cards.length; i++) {
+          var c = cards[i];
+          if (c.getAttribute('data-hb-offer')) continue;
+          c.setAttribute('data-hb-offer', '1');
+          var cb = c.querySelector('.hbt-inl-copy b'), cs = c.querySelector('.hbt-inl-copy span'), cbtn = c.querySelector('.hbt-inl-form button');
+          if (cb) cb.textContent = head;
+          if (cs) cs.textContent = tie(o.sub);
+          if (cbtn) cbtn.textContent = label;
+        }
+      } catch(e){}
+    }
+    /* The cards are added by a script further down the page, so paint now, when the page has been read, and once it has loaded. */
+    paintArticle();
+    document.addEventListener('DOMContentLoaded', paintArticle);
+    window.addEventListener('load', paintArticle);
+  })();
+
+  /* Triggers
+     The popup shows once per page view:
+       exit     desktop, pointer leaves through the top of the window after 3 seconds on the page (2 on a second page)
+       scroll   35 percent down the page or 2400 pixels, whichever comes first, after 6 seconds of reading (3 on a second page)
+       time     10 seconds of reading on desktop, 12 on a phone (8 and 10 on a second page)
+       scrollup phone, a fast scroll back up after reading well into the page
+     Reading time only counts while the tab is in view.
+     It waits only while the reader is typing, has just clicked or tapped, has the site menu or search open,
+     or is watching a podcast video. */
+  if (shouldSuppress()) return;
+  var docEl = document.documentElement, bodyEl = document.body;
+  if (!TEST && !PREVIEW) {
+    if (bodyEl.classList.contains('logged-in')) return;
+    if (document.querySelector('.post-password-form')) return;
+    if (window.innerHeight < 430) return;
+  }
+  
+  if (TEST || PREVIEW) { setTimeout(function(){ if (!triggered) { triggered = true; showPop('test'); } }, 300); return; }
+
+  var pv = 1;
+  try { pv = (parseInt(window.sessionStorage.getItem('hbpop_pv'), 10) || 0) + 1; window.sessionStorage.setItem('hbpop_pv', String(pv)); } catch(e){}
+  var returning = pv > 1;
+  var MIN_READ  = returning ? 3 : 6;
+  var MIN_EXIT  = returning ? 2 : 3;
+  var TIME_READ = returning ? (isMobile ? 10 : 8) : (isMobile ? 12 : 10);
+  var engaged = 0, lastAct = 0, wantScroll = false, wantUp = false;
+
+  function typing(){
+    var a = document.activeElement;
+    if (!a || pop.contains(a)) return false;
+    var t = (a.tagName || '').toLowerCase();
+    return t === 'input' || t === 'textarea' || t === 'select' || a.isContentEditable;
+  }
+  function overlayOpen(){
+    if (docEl.classList.contains('hbm-lock')) return true;
+    var m = document.getElementById('hbm-menu');
+    return !!(m && m.classList.contains('hbm-open'));
+  }
+  function watching(){ return !!document.querySelector('iframe[src*="youtube"][src*="autoplay=1"]'); }
+  function clear(reason){
+    if (triggered || document.hidden || typing() || overlayOpen()) return false;
+    if (reason === 'exit') return true;
+    if (watching()) return false;
+    return (Date.now() - lastAct) > 1500;
+  }
+  function attempt(reason){
+    if (triggered || !clear(reason)) return false;
+    triggered = true;
+    showPop(reason);
+    return true;
+  }
+
+  function noteAct(){ lastAct = Date.now(); }
+  document.addEventListener('pointerdown', noteAct, {passive: true, capture: true});
+  document.addEventListener('keydown', noteAct, {passive: true, capture: true});
+  /* A reader who goes to an on-page signup field is already signing up. Leave them to it. */
+  document.addEventListener('focusin', function(e){
+    var t = e.target;
+    if (t && t.type === 'email' && !pop.contains(t)) triggered = true;
+  });
+
+  var lastY = window.scrollY, upDist = 0, maxDown = 0;
+  window.addEventListener('scroll', function(){
+    if (triggered) return;
+    var y = window.scrollY;
+    var dh = docEl.scrollHeight - window.innerHeight;
+    if (dh > 0 && ((y / dh) > 0.35 || y > 2400)) wantScroll = true;
+    if (isMobile) {
+      if (y > maxDown) maxDown = y;
+      if (maxDown > 900 && y < lastY) { upDist += (lastY - y); if (upDist > 400) wantUp = true; }
+      else { upDist = 0; }
+    }
+    lastY = y;
+  }, {passive: true});
+
+  if (!isMobile) {
+    document.addEventListener('mouseout', function(e){
+      if (triggered || e.relatedTarget || e.clientY > 4) return;
+      if (engaged >= MIN_EXIT) attempt('exit');
+    });
+  }
+
+  var ticker = setInterval(function(){
+    if (triggered) { clearInterval(ticker); return; }
+    if (document.hidden) return;
+    engaged += 1;
+    if (engaged < MIN_READ) return;
+    if (wantUp && attempt('scrollup')) return;
+    if (wantScroll && attempt('scroll')) return;
+    if (engaged >= TIME_READ) attempt('time');
+  }, 1000);
+})();
+</script>
+<!-- /HUNT BUMS: THE DISPATCH POPUP -->
