@@ -1,0 +1,11 @@
+PASS route registered, POST only, open to visitors
+PASS sets the three popup cookies again
+PASS leaves the 2 day dismissal and other cookies alone
+PASS subscribed lasts 365 days
+PASS test cookie lasts 90 days
+PASS readable by the popup script, site-wide, Lax, secure
+PASS reply is 200, lists what was kept, not cached
+PASS ignores values the popup never sets
+PASS no cookies in, none out
+
+all passed

@@ -1,0 +1,75 @@
+Dispatch popup browser checks, Dec 23, 2026. Real huntbums.com pages with the built popup block swapped in; every signup request answered by the test, none sent to the site.
+
+all passed
+PASS article-loads-phone: the cards inside the article carry the lane offer (2 found)
+PASS article-loads-phone: the signup at the end carries it too
+PASS article-loads-phone: no "Stay in Season" left, nothing added, cards still fit
+PASS article-refuge-phone: the cards inside the article carry the lane offer (1 found)
+PASS article-refuge-phone: the signup at the end carries it too
+PASS article-refuge-phone: no "Stay in Season" left, nothing added, cards still fit
+PASS article-loads-desktop: the cards inside the article carry the lane offer (2 found)
+PASS article-loads-desktop: the signup at the end carries it too
+PASS article-loads-desktop: no "Stay in Season" left, nothing added, cards still fit
+PASS article-edc-desktop: the cards inside the article carry the lane offer (2 found)
+PASS article-edc-desktop: the signup at the end carries it too
+PASS article-edc-desktop: no "Stay in Season" left, nothing added, cards still fit
+PASS article-gun-phone: the cards inside the article carry the lane offer (2 found)
+PASS article-gun-phone: the signup at the end carries it too
+PASS article-gun-phone: no "Stay in Season" left, nothing added, cards still fit
+PASS Get The Dispatch button: popup opens and the test event says trigger "link"
+PASS Get The Dispatch button: no script errors
+PASS mode 'c': everyone gets C, no test cookie
+PASS mode 'bc': each visitor gets B or C, stored in hbpop_ab2, with matching events
+PASS c-waterfowl-phone: opens with the page offer
+PASS c-waterfowl-phone: button, decline and proof line
+PASS refuge page, weekly offer off (as pasted): shows the waterfowl offer
+PASS refuge page, weekly offer on: popup offers the weekly numbers
+PASS refuge page, weekly offer on: article signups offer it too
+PASS c-waterfowl-phone: everything fits without scrolling
+PASS c-home-desktop: opens with the page offer
+PASS c-home-desktop: button, decline and proof line
+PASS c-home-desktop: everything fits without scrolling
+PASS c-home-desktop: no script errors
+PASS c-waterfowl-desktop: opens with the page offer
+PASS c-waterfowl-desktop: button, decline and proof line
+PASS picking another lane swaps the offer
+PASS c-gear-desktop: opens with the page offer
+PASS c-gear-desktop: button, decline and proof line
+PASS c-waterfowl-desktop: everything fits without scrolling
+PASS c-waterfowl-desktop: no script errors
+PASS mode 'c': bad address is refused and the button keeps its new label
+PASS c-gear-desktop: everything fits without scrolling
+PASS c-gear-desktop: no script errors
+PASS c-home-phone: opens with the page offer
+PASS c-home-phone: button, decline and proof line
+PASS article-gun-phone: no script errors
+PASS article-refuge-phone: no script errors
+PASS c-home-phone: everything fits without scrolling
+PASS c-home-phone: no script errors
+PASS c-gear-phone: opens with the page offer
+PASS c-gear-phone: button, decline and proof line
+PASS c-gear-phone: everything fits without scrolling
+PASS c-gear-phone: no script errors
+PASS article-edc-desktop: no script errors
+PASS refuge page, weekly offer on: signup is logged as the refuge form
+PASS article card signup: still sends through the template (address, lane, form 103833)
+PASS article card signup: confirms in place, tracked as before
+PASS article card signup: subscriber is now remembered, so the popup stays away
+PASS article-loads-phone: no script errors
+PASS article-loads-desktop: no script errors
+PASS mode 'c': signup reaches the success screen
+PASS mode 'c': sends the address, lane, form 103833 and its own form name
+PASS mode 'c': signup event names the popup; no test events outside a test
+PASS mode 'c': lasting-cookie call after signup
+PASS mode 'c': no script errors
+PASS preview sends nothing
+PASS c-waterfowl-phone: no script errors
+PASS as pasted: popup opens on its usual trigger
+PASS as pasted: visitor gets A or B and keeps it in hbpop_ab
+PASS as pasted: popup shown matches the cookie, never C
+PASS as pasted: A and B keep their headline and button
+PASS as pasted: test view event carries the trigger
+PASS as pasted: lasting-cookie call made once
+PASS as pasted: no script errors
+PASS subscriber: no popup, lasting-cookie call made once
+     (split over 8 visitors: B 5, C 3)
